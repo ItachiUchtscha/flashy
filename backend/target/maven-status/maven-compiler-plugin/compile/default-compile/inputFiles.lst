@@ -1,0 +1,9 @@
+C:\Users\pade\Documents\projekte\flashcardapp\backend\src\main\java\com\flashcards\backend\BackendApplication.java
+C:\Users\pade\Documents\projekte\flashcardapp\backend\src\main\java\com\flashcards\backend\exception\GlobalExceptionHandler.java
+C:\Users\pade\Documents\projekte\flashcardapp\backend\src\main\java\com\flashcards\backend\exception\ResourceNotFoundException.java
+C:\Users\pade\Documents\projekte\flashcardapp\backend\src\main\java\com\flashcards\backend\flashcard\dto\FlashcardRequest.java
+C:\Users\pade\Documents\projekte\flashcardapp\backend\src\main\java\com\flashcards\backend\flashcard\dto\FlashcardResponse.java
+C:\Users\pade\Documents\projekte\flashcardapp\backend\src\main\java\com\flashcards\backend\flashcard\Flashcard.java
+C:\Users\pade\Documents\projekte\flashcardapp\backend\src\main\java\com\flashcards\backend\flashcard\FlashcardController.java
+C:\Users\pade\Documents\projekte\flashcardapp\backend\src\main\java\com\flashcards\backend\flashcard\FlashcardRepository.java
+C:\Users\pade\Documents\projekte\flashcardapp\backend\src\main\java\com\flashcards\backend\flashcard\FlashcardService.java

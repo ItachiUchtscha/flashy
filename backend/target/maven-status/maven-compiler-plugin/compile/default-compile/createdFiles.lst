@@ -1,0 +1,9 @@
+com\flashcards\backend\exception\GlobalExceptionHandler.class
+com\flashcards\backend\exception\ResourceNotFoundException.class
+com\flashcards\backend\flashcard\dto\FlashcardRequest.class
+com\flashcards\backend\flashcard\dto\FlashcardResponse.class
+com\flashcards\backend\flashcard\FlashcardController.class
+com\flashcards\backend\BackendApplication.class
+com\flashcards\backend\flashcard\Flashcard.class
+com\flashcards\backend\flashcard\FlashcardRepository.class
+com\flashcards\backend\flashcard\FlashcardService.class
