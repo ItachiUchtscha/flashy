@@ -1,6 +1,9 @@
 package com.flashcards.backend.flashcard.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public record FlashcardRequest (
-    String question,
-    String answer
+    @NotBlank String question,
+    @NotBlank String answer
 ){}

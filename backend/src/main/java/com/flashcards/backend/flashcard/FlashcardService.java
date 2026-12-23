@@ -10,7 +10,7 @@ import java.util.List;
 @Service
 public class FlashcardService {
 
-    public final FlashcardRepository flashcardRepository;
+    private final FlashcardRepository flashcardRepository;
 
     public FlashcardService(FlashcardRepository flashcardRepository) {
         this.flashcardRepository = flashcardRepository;
@@ -19,11 +19,7 @@ public class FlashcardService {
     public List<FlashcardResponse> getAllFlashcards() {
         return flashcardRepository.findAll()
                 .stream()
-                .map(flashcard -> new FlashcardResponse(
-                        flashcard.getId(),
-                        flashcard.getQuestion(),
-                        flashcard.getAnswer()
-                ))
+                .map(flashcard -> toResponse(flashcard))
                 .toList();
     }
 
@@ -33,40 +29,28 @@ public class FlashcardService {
                 request.answer()
         );
         Flashcard savedFlashcard = flashcardRepository.save(flashcard);
-        return new FlashcardResponse(
-                savedFlashcard.getId(),
-                savedFlashcard.getQuestion(),
-                savedFlashcard.getAnswer()
-        );
+        return toResponse(savedFlashcard);
     }
 
     public FlashcardResponse getFlashcardById(Long id) {
         Flashcard flashcard = flashcardRepository.findById(id)
                 .orElseThrow(()-> new ResourceNotFoundException(
-                        "Flashcard not found with id:" + id
+                        "Flashcard not found with id: " + id
                 ));
 
-        return new FlashcardResponse(
-                flashcard.getId(),
-                flashcard.getQuestion(),
-                flashcard.getAnswer()
-        );
+        return toResponse(flashcard);
     }
 
     public FlashcardResponse updateFlashcard(Long id, FlashcardRequest request) {
         Flashcard flashcard = flashcardRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(
-                "Flashcard not found with id:" + id
+                "Flashcard not found with id: " + id
         ));
 
         flashcard.update(request.question(), request.answer());
 
         Flashcard updatedFlashcard = flashcardRepository.save(flashcard);
 
-        return new FlashcardResponse(
-                updatedFlashcard.getId(),
-                updatedFlashcard.getQuestion(),
-                updatedFlashcard.getAnswer()
-        );
+        return toResponse(updatedFlashcard);
     }
 
     public void deleteFlashcard(Long id) {
@@ -76,5 +60,13 @@ public class FlashcardService {
             );
         }
         flashcardRepository.deleteById(id);
+    }
+
+    private FlashcardResponse toResponse(Flashcard flashcard) {
+        return new FlashcardResponse(
+                flashcard.getId(),
+                flashcard.getQuestion(),
+                flashcard.getAnswer()
+        );
     }
 }
