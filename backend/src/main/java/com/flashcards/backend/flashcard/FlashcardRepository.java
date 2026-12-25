@@ -3,6 +3,9 @@ package com.flashcards.backend.flashcard;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-interface FlashcardRepository extends JpaRepository<Flashcard, Long> {
+import java.util.List;
 
+public interface FlashcardRepository extends JpaRepository<Flashcard, Long> {
+    List<Flashcard> findByDeckId(Long id);
+    void deleteByDeckId(Long id);
 }

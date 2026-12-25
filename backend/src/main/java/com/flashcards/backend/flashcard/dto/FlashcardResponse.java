@@ -5,6 +5,7 @@ import com.flashcards.backend.flashcard.Flashcard;
 public record FlashcardResponse(
         Long id,
         String question,
-        String answer
+        String answer,
+        Long deckId
 ) {
 }

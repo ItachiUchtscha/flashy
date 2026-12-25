@@ -23,12 +23,6 @@ public class FlashcardController {
         return flashcardService.getAllFlashcards();
     }
 
-    @PostMapping
-    public ResponseEntity<FlashcardResponse> create(@Valid @RequestBody FlashcardRequest request) {
-        FlashcardResponse response = flashcardService.createFlashcard(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
-    }
-
     @GetMapping("/{id}")
     public FlashcardResponse getFlashcardById(@PathVariable Long id){
         return flashcardService.getFlashcardById(id);

@@ -1,5 +1,6 @@
 package com.flashcards.backend.flashcard;
 
+import com.flashcards.backend.deck.Deck;
 import jakarta.persistence.*;
 
 @Entity
@@ -16,15 +17,18 @@ public class Flashcard {
     @Column(nullable = false)
     private String answer;
 
-
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "deck_id", nullable = false)
+    private Deck deck;
 
     protected Flashcard(){
 
     }
 
-    public Flashcard(String question, String answer){
+    public Flashcard(String question, String answer, Deck deck){
         this.question = question;
         this.answer = answer;
+        this.deck = deck;
     }
 
     public String getAnswer() {
@@ -42,6 +46,10 @@ public class Flashcard {
     public void update(String question, String answer) {
         this.question = question;
         this.answer = answer;
+    }
+
+    public Deck getDeck() {
+        return deck;
     }
 }
 
