@@ -5,8 +5,10 @@ import com.flashcards.backend.deck.DeckRepository;
 import com.flashcards.backend.flashcard.dto.FlashcardRequest;
 import com.flashcards.backend.flashcard.dto.FlashcardResponse;
 import com.flashcards.backend.exception.ResourceNotFoundException;
+import com.flashcards.backend.flashcard.dto.ReviewRequest;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -46,18 +48,13 @@ public class FlashcardService {
     }
 
     public FlashcardResponse getFlashcardById(Long id) {
-        Flashcard flashcard = flashcardRepository.findById(id)
-                .orElseThrow(()-> new ResourceNotFoundException(
-                        "Flashcard not found with id: " + id
-                ));
+        Flashcard flashcard = findCard(id);
 
         return toResponse(flashcard);
     }
 
     public FlashcardResponse updateFlashcard(Long id, FlashcardRequest request) {
-        Flashcard flashcard = flashcardRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(
-                "Flashcard not found with id: " + id
-        ));
+        Flashcard flashcard = findCard(id);
 
         flashcard.update(request.question(), request.answer());
 
@@ -67,12 +64,19 @@ public class FlashcardService {
     }
 
     public void deleteFlashcard(Long id) {
-        if (!flashcardRepository.existsById(id)){
-            throw new ResourceNotFoundException(
-                    "Flashcard not found with id: " + id
-            );
-        }
+        findCard(id);
         flashcardRepository.deleteById(id);
+    }
+
+    public FlashcardResponse reviewFlashcard(Long id, ReviewRequest request) {
+        Flashcard card = findCard(id);
+        card.review(request.rating(), LocalDate.now());
+        return toResponse(flashcardRepository.save(card));
+    }
+
+    public List<FlashcardResponse> getDueFlashcards(long deckId) {
+        findDeck(deckId);
+        return flashcardRepository.findByDeckIdAndDueDateLessThanEqualOrderByDueDate(deckId, LocalDate.now()).stream().map(card -> toResponse(card)).toList();
     }
 
     private FlashcardResponse toResponse(Flashcard flashcard) {
@@ -80,8 +84,14 @@ public class FlashcardService {
                 flashcard.getId(),
                 flashcard.getQuestion(),
                 flashcard.getAnswer(),
-                flashcard.getDeck().getId()
+                flashcard.getDeck().getId(),
+                flashcard.getDueDate(),
+                flashcard.getIntervalDays()
         );
+    }
+
+    private Flashcard findCard(Long id) {
+        return flashcardRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Card not found with id: " + id));
     }
 
     private Deck findDeck(Long deckId) {

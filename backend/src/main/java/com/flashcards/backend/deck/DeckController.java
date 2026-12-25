@@ -38,6 +38,11 @@ public class DeckController {
         return flashcardService.getAllFlashcardsByDeckId(id);
     }
 
+    @GetMapping("/{id}/due")
+    public List<FlashcardResponse> getDueFlashcards(@PathVariable Long id) {
+        return flashcardService.getDueFlashcards(id);
+    }
+
     @PutMapping("/{id}")
     public DeckResponse updateDeck(@PathVariable Long id, @Valid @RequestBody DeckRequest request) {
         return deckService.updateDeck(id, request);

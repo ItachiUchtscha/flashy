@@ -2,6 +2,7 @@ package com.flashcards.backend.flashcard;
 
 import com.flashcards.backend.flashcard.dto.FlashcardRequest;
 import com.flashcards.backend.flashcard.dto.FlashcardResponse;
+import com.flashcards.backend.flashcard.dto.ReviewRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,6 +32,11 @@ public class FlashcardController {
     @PutMapping("/{id}")
     public FlashcardResponse update(@PathVariable Long id, @Valid @RequestBody FlashcardRequest request){
         return flashcardService.updateFlashcard(id, request);
+    }
+
+    @PostMapping("/{id}/review")
+    public FlashcardResponse review(@PathVariable Long id, @Valid @RequestBody ReviewRequest request) {
+        return flashcardService.reviewFlashcard(id, request);
     }
 
     @DeleteMapping("{id}")
