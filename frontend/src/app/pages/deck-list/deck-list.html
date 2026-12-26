@@ -1,0 +1,8 @@
+<h1>My decks</h1>
+<ul>
+    @for (deck of decks(); track deck.id) {
+        <li>{{deck.name}}</li>
+    } @empty {
+        <li>No decks yet.</li>
+    }
+</ul>
